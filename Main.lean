@@ -51,6 +51,10 @@ private def stringChecks : List (String × Bool) :=
     ("uriSafe_string",
       decompressFromEncodedURIComponentString? (compressToEncodedURIComponentString "café 😀")
         == some "café 😀"),
+    ("uriSafe_plus_decoded_as_space",
+      let plain := "{\"user\":\"u1\",\"page\":7,\"q\":\"lean 1\"}"
+      let queryDecoded := (compressToEncodedURIComponentString plain).replace "+" " "
+      decompressFromEncodedURIComponentString? queryDecoded == some plain),
     ("empty_raw", compress #[] == #[16384]),
     ("base64_padding", (compressToBase64 (Utf16.ofString "hello world")).size % 4 == 0),
     ("corrupt_stream", decompress #[] == none) ]

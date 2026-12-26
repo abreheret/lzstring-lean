@@ -70,6 +70,8 @@ def decompressFromEncodedURIComponent (data : Utf16) : Option Utf16 :=
   if data.size == 0 then
     none
   else
+    -- a URL decoder turns `+` into a space
+    let data := data.map fun c => if c == 32 then 43 else c
     decompressCore data 32 fun i => baseValue keyStrUriSafe (Utf16.codeAt data i)
 
 /-- `compressToUTF16`: fifteen bits per character shifted clear of the control range, plus the
